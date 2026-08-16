@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MyHomeControl - SmartThings 인증</title>
+<style>
+  body { font-family: -apple-system, sans-serif; background: #121212; color: #eee; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; box-sizing: border-box; }
+  .card { max-width: 480px; width: 100%; }
+  h1 { font-size: 18px; }
+  .code-box { background: #1e1e1e; border: 1px solid #333; border-radius: 8px; padding: 16px; word-break: break-all; font-family: monospace; font-size: 16px; margin: 16px 0; user-select: all; }
+  button { background: #3D7DFF; color: white; border: none; border-radius: 8px; padding: 12px 20px; font-size: 15px; cursor: pointer; }
+  .error { color: #ff6b6b; }
+  .hint { color: #999; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>MyHomeControl 인증 완료</h1>
+    <div id="content"></div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+    const el = document.getElementById('content');
+    if (code) {
+      el.innerHTML = `
+        <p class="hint">아래 코드를 복사해서 MyHomeControl 앱의 "SmartThings 인증코드 입력"란에 붙여넣으세요.</p>
+        <div class="code-box" id="codeBox">${code}</div>
+        <button id="copyBtn">복사하기</button>
+      `;
+      document.getElementById('copyBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(code).then(() => {
+          document.getElementById('copyBtn').textContent = '복사됨!';
+        });
+      });
+    } else if (error) {
+      el.innerHTML = `<p class="error">인증 실패: ${error}</p><p class="hint">앱으로 돌아가 다시 시도해주세요.</p>`;
+    } else {
+      el.innerHTML = `<p class="hint">코드가 없습니다. 앱에서 다시 시도해주세요.</p>`;
+    }
+  </script>
+</body>
+</html>
